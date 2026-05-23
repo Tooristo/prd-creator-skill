@@ -1,5 +1,7 @@
 # PRD Creator — a Claude Code Skill
 
+> 🌐 Other languages: [Русский](./README.ru.md)
+
 Turn a raw product or feature idea into a **developer- and growth-ready PRD** through a guided conversation.
 
 This skill makes Claude Code act like a senior PM who has shipped products and done their go-to-market: friendly, opinionated on growth, and **honestly skeptical when something looks shaky**. The output is a Markdown PRD optimized for handoff to engineers (human or AI like Claude Code, Cursor, Codex, Windsurf).
@@ -14,17 +16,33 @@ It also pushes back early. If your CAC math can't close, your audience doesn't l
 
 ### Project-level (only in one project)
 
+English version:
 ```bash
 mkdir -p .claude/skills/prd-creator
 curl -sL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.md \
   -o .claude/skills/prd-creator/SKILL.md
 ```
 
+Russian version:
+```bash
+mkdir -p .claude/skills/prd-creator
+curl -sL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.ru.md \
+  -o .claude/skills/prd-creator/SKILL.md
+```
+
 ### User-level (available in every Claude Code project)
 
+English version:
 ```bash
 mkdir -p ~/.claude/skills/prd-creator
 curl -sL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.md \
+  -o ~/.claude/skills/prd-creator/SKILL.md
+```
+
+Russian version:
+```bash
+mkdir -p ~/.claude/skills/prd-creator
+curl -sL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.ru.md \
   -o ~/.claude/skills/prd-creator/SKILL.md
 ```
 
