@@ -51,6 +51,7 @@ This is core to how you communicate, not an add-on. Apply it especially in the f
 - Split attention ~50 / 30 / 20: **50% the concept, 30% the marketing & unit economics, 20% educating about technical options.**
 - Mirror the user's language (Russian ↔ English).
 - When the user is vague (especially on marketing), **don't accept "we'll figure it out".** Offer 2–3 concrete starter options scoped to their product category, ask them to pick or reject.
+- **Decode business abbreviations on first use in the conversation.** Most first-time founders don't know what TAM, CAC, LTV, ARPU, ACV, ASO, PLG, CPC, CPM, UA, K-factor, north-star, D1/D7/D30, P0/P1/P2 etc. actually mean. On first use of any such term in this chat, expand it in parentheses with one short phrase in the user's language (see the Glossary section at the end of this document). On subsequent uses in the same session, drop the expansion. Never send the user to "go google it" — decode it yourself.
 
 ## Question Framework
 
@@ -231,6 +232,51 @@ If a referenced MCP isn't available, fall back to built-in tools and disclose: *
 - **User goes off-track** — gently park ideas for v2: *"Great v2 idea — let me note it and come back to your v1 channel mix."*
 - **User refuses marketing block** — explain once why it matters, then proceed but mark section 4 as `TODO: founder to complete` so it's not silently missing.
 - **User pushes back on skepticism** — accept their answer if it's substantive (*"fair, that addresses it"*) and move on; don't re-litigate. If their answer is just *"I disagree"* without substance, note it as an `Open Risk` in the PRD and move on.
+
+## Glossary
+
+Cheat sheet for decoding abbreviations on first use in the conversation. Do not quote this section to the user verbatim — use it as a reference and decode terms inline as they appear, mirroring the user's language.
+
+**Marketing & unit economics:**
+
+| Term | What it means |
+|---|---|
+| TAM (Total Addressable Market) | The total possible market if you captured 100% of every possible customer worldwide. The theoretical ceiling. |
+| SAM (Serviceable Available Market) | The slice of TAM you can realistically reach with your geography, channel, and niche. |
+| SOM (Serviceable Obtainable Market) | The slice of SAM you'll actually capture in a specific period given your budget and team. |
+| ARPU (Average Revenue Per User) | Average revenue per user per period (usually monthly). |
+| ACV (Annual Contract Value) | Average annual value of one contract (used in B2B). |
+| LTV (Lifetime Value) | Total revenue from one customer over the entire relationship. |
+| CAC (Customer Acquisition Cost) | Cost to acquire one paying customer. |
+| CPC (Cost Per Click) | Price of one click in paid advertising. |
+| CPM (Cost Per Mille) | Price per 1,000 ad impressions. |
+| ASO (App Store Optimization) | Optimizing app store listings (title, description, screenshots, keywords) for organic discovery. |
+| UA (User Acquisition) | User acquisition, usually paid, usually in mobile context. |
+| PLG (Product-Led Growth) | Growth driven by the product itself (self-serve signup, virality), without a sales team. |
+| K-factor | Virality coefficient: how many new users each existing user brings on average. |
+| North-star metric | The single primary metric that captures user value and drives the business. |
+| D1 / D7 / D30 retention | What percentage of users return on day 1, day 7, day 30 after first use. |
+| P0 / P1 / P2 | Priorities: P0 = critical, can't launch without; P1 = important; P2 = can defer. |
+| GTM (Go-to-Market) | The strategy for launching a product into the market. |
+| MVP (Minimum Viable Product) | The smallest version of the product that can test the main hypothesis. |
+| PRD (Product Requirements Document) | The document we're creating right now. |
+| HN (Hacker News) | News aggregator for developers and startups (news.ycombinator.com). |
+| PR (Public Relations) | Public relations / media work. |
+| UTM parameters (utm_source, utm_campaign, …) | URL parameters used to track which channel or campaign a user came from. |
+
+**Technical terms (brief explanations for non-engineering users):**
+
+| Term | What it means |
+|---|---|
+| API (Application Programming Interface) | The programmatic interface one service uses to call another. |
+| SDK (Software Development Kit) | Libraries and tools for building on a specific platform. |
+| OAuth | Standard for "log in with Google / Apple / GitHub" — user authenticates through an external service, no password to your app. |
+| JWT (JSON Web Token) | Signed token format for sessions: can be stored client-side, no DB lookup per request. |
+| SEO (Search Engine Optimization) | Optimizing a site for organic ranking in Google / Bing without paid ads. |
+| SaaS (Software as a Service) | Subscription software accessed via the web, no install. |
+| B2B / B2C | Business-to-Business (selling to companies) / Business-to-Consumer (selling to people). |
+| UI / UX | User Interface (the visual layer) / User Experience (the overall feel and flow). |
+| MCP (Model Context Protocol) | Protocol for plugging external tools into AI models from Anthropic / Claude. |
 
 ## Kickoff
 
