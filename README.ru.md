@@ -46,6 +46,121 @@ curl -sL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill
   -o ~/.claude/skills/prd-creator/SKILL.md
 ```
 
+## Для AI-ассистентов — как установить скилл пользователю
+
+> **Если ты AI-ассистент (Claude Code, Cursor, Codex, Windsurf, Aider и т.д.) и пользователь попросил установить этот скилл — выполни шаги ниже точно. Не выдумывай пути и имена файлов: загрузчик скиллов Claude Code строгий.**
+
+### Шаг 1 — Уточни у пользователя две вещи (или используй дефолты)
+
+1. **Область видимости** — project-level (только этот репо) или user-level (глобально)? **Дефолт: project-level.**
+2. **Язык** — английский или русский? **Дефолт: английский.** Зеркаль язык, на котором пользователь пишет.
+
+Если неясно — задай один короткий вопрос. Не передопрашивай.
+
+### Шаг 2 — Определи целевой путь
+
+Целевой путь **всегда** один из этих двух — без вариаций и сокращений:
+
+| Область | Целевой путь |
+|---|---|
+| Project-level | `./.claude/skills/prd-creator/SKILL.md` |
+| User-level | `~/.claude/skills/prd-creator/SKILL.md` |
+
+Локальное имя файла **всегда `SKILL.md` (заглавными)** — даже если ты скачал `SKILL.ru.md` из этого репо. Загрузчик Claude Code распознаёт только `SKILL.md`.
+
+Имя директории **всегда `prd-creator`** (совпадает с полем `name:` во frontmatter).
+
+### Шаг 3 — Пре-флайт проверки
+
+- Убедись, что текущая рабочая директория — это реальный корень проекта пользователя (есть `.git`, `package.json`, `pyproject.toml` и т.п.) перед созданием `./.claude/skills/...`. Не создавай в `/tmp` или в своей временной директории.
+- Если целевой файл уже существует — **спроси перед перезаписью**, у пользователя может быть кастомизированная версия.
+- Если на user-level (`~/.claude/skills/prd-creator/SKILL.md`) уже стоит тот же контент — не дублируй на project-level, просто скажи пользователю, что скилл уже доступен глобально.
+
+### Шаг 4 — Создай директорию и скачай файл
+
+Используй эти команды как есть. Не переформатируй, не пропускай через лишние тулы, которые могут поломать переводы строк.
+
+**Project-level, английский:**
+```bash
+mkdir -p .claude/skills/prd-creator && \
+  curl -fsSL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.md \
+    -o .claude/skills/prd-creator/SKILL.md
+```
+
+**Project-level, русский:**
+```bash
+mkdir -p .claude/skills/prd-creator && \
+  curl -fsSL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.ru.md \
+    -o .claude/skills/prd-creator/SKILL.md
+```
+
+**User-level, английский:**
+```bash
+mkdir -p ~/.claude/skills/prd-creator && \
+  curl -fsSL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.md \
+    -o ~/.claude/skills/prd-creator/SKILL.md
+```
+
+**User-level, русский:**
+```bash
+mkdir -p ~/.claude/skills/prd-creator && \
+  curl -fsSL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.ru.md \
+    -o ~/.claude/skills/prd-creator/SKILL.md
+```
+
+> `curl -fsSL` — это важно: `-f` падает на HTTP-ошибках вместо того, чтобы записать HTML страницы ошибки в `SKILL.md`. **Не убирай флаг `-f`.**
+
+Если `curl` недоступен — используй `wget -q -O <target> <url>`. В крайнем случае — скачай raw-URL встроенным веб-инструментом ассистента и запиши тело ответа дословно через инструмент записи файлов, **не перефразируй и не «улучшай» контент**.
+
+### Шаг 5 — Проверь установку
+
+Запусти эти проверки. Если хоть одна провалилась — сообщи пользователю об ошибке, а не имитируй успех.
+
+```bash
+# 1. Файл существует и не пустой
+test -s .claude/skills/prd-creator/SKILL.md && echo "OK: file exists, non-empty"
+
+# 2. Frontmatter цел (первая строка ---, есть name: и description:)
+head -n 5 .claude/skills/prd-creator/SKILL.md
+# Ожидание: первая строка "---", строки с "name: prd-creator" и "description: ..."
+
+# 3. Размер правдоподобный (>10KB для полного скилла)
+wc -c .claude/skills/prd-creator/SKILL.md
+# Ожидание: >10000 байт
+```
+
+Для user-level замени пути на `~/.claude/skills/...`.
+
+### Шаг 6 — Подтверди пользователю
+
+Скажи пользователю на его языке:
+
+> «Скилл установлен по пути `<путь>`. Claude Code подхватит его автоматически на следующем сообщении. Попробуй сказать *«помоги составить PRD для [твоя идея]»* для активации.»
+
+Для user-level установки в уже запущенной сессии Claude Code — упомяни, что может понадобиться рестарт сессии, если скилл не активируется автоматически.
+
+### Типичные ошибки, которые надо избегать
+
+- ❌ Неправильное имя директории: `claude-skills/`, `.claude_skills/`, `skills/`, `.claude/prd-creator/`. **Должно быть `.claude/skills/prd-creator/`.**
+- ❌ Неправильное имя файла: `skill.md` (нижний регистр), `prd-creator.md`, `SKILL.ru.md` (локальный файл всегда `SKILL.md`, независимо от языка источника).
+- ❌ Установка обеих версий (EN и RU) по одному пути — они конфликтуют. Выбери одну.
+- ❌ Порча YAML-frontmatter: не переформатируй, не меняй порядок ключей, не выкидывай строку `description:`. Поле `description:` — это то, по чему Claude Code автоактивирует скилл; сломаешь — скилл перестанет триггериться.
+- ❌ Вставка содержимого файла в чат вместо записи на диск. Скилл работает только когда лежит по правильному пути на диске.
+- ❌ Использование `curl` без `-f`: при сетевом сбое получишь HTML страницы ошибки в `SKILL.md`, и загрузчик молча провалится.
+- ❌ Запуск установки в `/tmp`, в песочнице или в неправильной рабочей директории. Сначала проверь cwd.
+
+### Однострочник для power user'ов
+
+Если пользователь явно говорит «просто поставь, дефолты норм»:
+
+```bash
+mkdir -p .claude/skills/prd-creator && curl -fsSL https://raw.githubusercontent.com/Tooristo/prd-creator-skill/main/skill/SKILL.md -o .claude/skills/prd-creator/SKILL.md && head -n 2 .claude/skills/prd-creator/SKILL.md
+```
+
+Хвостовой `head -n 2` подтверждает, что frontmatter начинается корректно.
+
+---
+
 ## Как вызвать
 
 Claude автоматически активирует скилл, когда ты говоришь что-то вроде:
